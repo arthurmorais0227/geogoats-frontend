@@ -52,7 +52,9 @@ export default async function PlaceholderPage({ params }) {
     const { slug } = await params;
     const page = placeholders[slug];
 
-    if (!page) notFound();
+    if (!page) {
+        notFound();
+    }
 
     return (
         <main className={styles.page}>
