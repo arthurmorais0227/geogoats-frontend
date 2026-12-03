@@ -91,7 +91,7 @@
   display: none;
 }
 
-@media screen and (max-width: 760px) {
+@media screen and (max-width: 960px) {
   .container {
     position: relative;
     justify-content: space-between;
@@ -139,6 +139,8 @@
     overflow: hidden;
     padding: 0 0.65rem;
     border-radius: 1rem;
+    /* fundo escuro: os links brancos ficam legíveis sobre qualquer página */
+    background: rgba(16, 40, 35, 0.88);
     opacity: 0;
     transform: translateY(-0.75rem) scale(0.96);
     transform-origin: top right;

@@ -9,8 +9,10 @@
     display: grid;
     min-height: 65vh;
     place-items: center;
+    position: relative;
     padding: 8rem 1.5rem 5rem;
-    background: var(--color-page);
+    /* faixa escura no topo: a navbar é branca e sumiria no fundo claro */
+    background: linear-gradient(#01151a 0 6rem, var(--color-page) 6rem);
     color: var(--color-text);
 }
 

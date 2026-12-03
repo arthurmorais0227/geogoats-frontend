@@ -66,7 +66,7 @@
 }
 
 .heroContent h1 {
-    font-size: clamp(3rem, 7vw, 5.2rem);
+    font-size: min(9vw, clamp(3rem, 7vw, 5.2rem)); /* min(9vw) faz caber no celular */
     font-weight: 400;
     letter-spacing: 0.08em;
     line-height: 1;
@@ -185,8 +185,10 @@
         top: auto;
         right: auto;
         width: auto;
+        margin-right: 0;
         padding: 0 1.25rem 2rem;
         translate: none;
+        text-align: center;
     }
 
     .heroImage {
