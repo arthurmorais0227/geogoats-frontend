@@ -35,7 +35,7 @@
 }
 
 .heroContent h1 {
-    font-size: clamp(3rem, 7vw, 5.2rem);
+    font-size: min(9vw, clamp(3rem, 7vw, 5.2rem)); /* min(9vw) faz caber no celular */
     font-weight: 400;
     letter-spacing: 0.08em;
     line-height: 1;
@@ -55,6 +55,7 @@
     z-index: 1;
     padding: 5rem 1.5rem 8rem;
     background-color: var(--fundo);
+    overflow-x: clip; /* nada decorativo cria scroll lateral */
 }
 
 .intro {
@@ -116,7 +117,7 @@
 
 .introText h2 {
     color: #111;
-    font-size: clamp(2.5rem, 3.2vw, 1.75rem);
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
     font-weight: 800;
     line-height: 1.25;
 }
@@ -254,6 +255,23 @@
     font-weight: 700;
 }
 
+/* mascotes laterais: chegam mais perto dos cards para não criar scroll lateral */
+@media (max-width: 1320px) {
+    .careerMascoteLeft {
+        left: -1.5rem;
+    }
+
+    .careerMascoteRight {
+        right: -1.5rem;
+    }
+
+    .careerMascote,
+    .careerMascoteRight img {
+        width: 80px;
+    }
+}
+
+/* tablet */
 @media (max-width: 900px) {
     .hero {
         height: 78vw;
@@ -261,7 +279,7 @@
     }
 
     .heroContent {
-        top: 2.5rem;
+        top: 6rem; /* abaixo da navbar */
     }
 
     .main {
@@ -269,17 +287,38 @@
     }
 
     .careerGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1.25rem;
     }
 
     .careerCard {
-        padding: 1rem;
+        min-height: 0;
+        padding: 1.25rem;
+    }
+
+    .cardTitle h3 {
+        font-size: 1rem;
+    }
+
+    .cardDetails dt,
+    .cardDetails dd {
+        font-size: 0.85rem;
+    }
+
+    .careerMascote,
+    .careerMascoteRight {
+        display: none;
     }
 }
 
+/* celular */
 @media (max-width: 560px) {
     .hero {
-        min-height: 480px;
+        min-height: 420px;
+    }
+
+    .heroContent {
+        top: 5.5rem;
     }
 
     .main {
@@ -300,10 +339,10 @@
 
     .balao {
         min-height: 72px;
-        margin-left: 0.5rem;
+        margin-left: 0;
         padding: 0.75rem;
-        font-size: 0.8rem;
-        line-height: 1.25;
+        font-size: 0.9rem;
+        line-height: 1.3;
     }
 
     .careerGrid {
@@ -311,87 +350,9 @@
         gap: 1rem;
     }
 
-    .careerCard {
-        min-height: 0;
-        padding: 1.25rem;
-    }
-
     .cardColor {
         width: 48px;
         flex-basis: 48px;
-    }
-
-    .cardTitle h3 {
-        font-size: 1rem;
-    }
-
-    .cardDetails dt,
-    .cardDetails dd {
-        font-size: 0.8rem;
-    }
-
-    .careerMascote,
-    .careerMascoteRight {
-        display: none;
-    }
-}
-
-@media (min-width: 561px) and (max-width: 700px) {
-    .careerGrid {
-        gap: 1.25rem 1rem;
-    }
-
-    .careerCard {
-        min-height: 198px;
-        padding: 0.8rem 1.1rem;
-        border-radius: 11px;
-    }
-
-    .cardHeader {
-        gap: 0.55rem;
-    }
-
-    .cardColor {
-        width: 37px;
-        flex-basis: 37px;
-        border-radius: 5px;
-    }
-
-    .cardTitle h3 {
-        font-size: 0.78rem;
-    }
-
-    .cardTitle > span {
-        width: 36px;
-        height: 8px;
-        margin-top: 0.3rem;
-    }
-
-    .cardDetails {
-        gap: 0.55rem;
-        margin-top: 0.7rem;
-    }
-
-    .cardDetails dt,
-    .cardDetails dd {
-        font-size: 0.55rem;
-        line-height: 1.2;
-    }
-
-    .careerMascote {
-        width: 48px;
-    }
-
-    .careerMascoteLeft {
-        left: -1.5rem;
-    }
-
-    .careerMascoteRight {
-        right: -1.5rem;
-    }
-
-    .careerMascoteRight img {
-        width: 48px;
     }
 }
 

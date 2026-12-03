@@ -31,7 +31,7 @@ export default function Navbar() {
 
     useEffect(() => {
         const fecharMenu = () => {
-            if (window.innerWidth > 760) setMenuOpen(false);
+            if (window.innerWidth > 960) setMenuOpen(false);
         };
 
         window.addEventListener('resize', fecharMenu);

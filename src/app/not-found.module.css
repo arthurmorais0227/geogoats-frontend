@@ -230,7 +230,7 @@
 }
 
 .copy h1 {
-    font-size: clamp(3rem, 7vw, 5.2rem);
+    font-size: min(9vw, clamp(3rem, 7vw, 5.2rem)); /* min(9vw) faz caber no celular */
     font-weight: 400; /* a Climate Crisis só tem esse peso; 800 gera negrito falso */
     line-height: 1;
     letter-spacing: 5px;
