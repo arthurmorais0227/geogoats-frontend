@@ -46,7 +46,6 @@ export default async function Page() {
                     alt=""
                     fill
                     priority
-                    unoptimized
                     className={styles.heroImage}
                 />
                 <div className={styles.heroContent}>

@@ -157,7 +157,6 @@ export default function VideosPage() {
                     width={1920}
                     height={807}
                     priority
-                    unoptimized
                     className={styles.heroImage}
                 />
                 <div className={styles.heroConteudo}>

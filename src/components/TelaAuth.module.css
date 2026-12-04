@@ -304,3 +304,18 @@
     font-size: 1rem;
   }
 }
+
+@media screen and (max-width: 560px) {
+  .topo {
+    flex-wrap: wrap;
+  }
+
+  .marca,
+  .voltar {
+    flex-shrink: 0;
+  }
+
+  .voltar {
+    margin-left: auto;
+  }
+}

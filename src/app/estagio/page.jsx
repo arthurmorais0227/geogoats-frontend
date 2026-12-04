@@ -162,7 +162,6 @@ export default async function EstagioPage() {
                     width={1881}
                     height={836}
                     priority
-                    unoptimized
                     className={styles.heroImage}
                 />
                 <div className={styles.heroContent}>

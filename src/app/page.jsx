@@ -218,7 +218,6 @@ export default function Page() {
                         width={2560}
                         height={1441}
                         priority
-                        unoptimized
                         className={styles.heroImage}
                     />
 

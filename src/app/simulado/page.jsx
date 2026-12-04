@@ -165,7 +165,6 @@ export default function SimuladoPage() {
                     width={2103}
                     height={748}
                     priority
-                    unoptimized
                     className={styles.heroImage}
                 />
                 <div className={styles.heroConteudo}>
