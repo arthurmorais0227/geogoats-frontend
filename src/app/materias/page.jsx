@@ -45,7 +45,6 @@ export default async function MateriasPage() {
                     alt=""
                     fill
                     priority
-                    unoptimized
                     sizes="100vw"
                     className={styles.heroImage}
                 />

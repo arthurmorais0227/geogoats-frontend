@@ -56,7 +56,6 @@ export default async function DicasPage() {
                     alt=""
                     fill
                     priority
-                    unoptimized
                     sizes="100vw"
                     className={styles.heroImage}
                 />
