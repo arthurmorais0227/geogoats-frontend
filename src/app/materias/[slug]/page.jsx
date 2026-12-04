@@ -16,7 +16,7 @@ import {
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { dosis } from '@/app/fonts';
+import { climateCrisis, dosis } from '@/app/fonts';
 import Navbar from '@/components/Navbar';
 import TituloAnimado from '@/components/TituloAnimado';
 import { nomeDaArea } from '@/lib/areas';
@@ -203,7 +203,7 @@ export default async function MateriaPage({ params }) {
                     </nav>
 
                     <TituloAnimado
-                        className={`${styles.titulo} ${dosis.className}`}
+                        className={`${styles.titulo} ${climateCrisis.className}`}
                     >
                         {tema.nome}
                     </TituloAnimado>

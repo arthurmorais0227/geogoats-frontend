@@ -26,6 +26,7 @@ const regras = {
     ],
     conteudo: [{ required: true, whitespace: true, message: 'Informe o conteúdo completo.' }],
     dataPublicacao: [{ required: true, message: 'Informe a data de publicação.' }],
+    fonte: [{ max: 500, message: 'Máximo de 500 caracteres.' }],
     urlImagem: [
         { required: true, whitespace: true, message: 'Informe a URL da imagem.' },
         { max: 500, message: 'Máximo de 500 caracteres.' },
@@ -66,6 +67,7 @@ export default function PainelNoticias({ noticias }) {
             titulo: noticia.titulo,
             resumo: noticia.resumo,
             conteudo: noticia.conteudo,
+            fonte: noticia.fonte ?? '',
             urlImagem: noticia.urlImagem ?? '',
             dataPublicacao: paraInputData(noticia.dataPublicacao),
         });
@@ -231,7 +233,6 @@ export default function PainelNoticias({ noticias }) {
                 confirmLoading={salvando}
                 onOk={() => form.submit()}
                 width={720}
-                forceRender
             >
                 <Form form={form} layout="vertical" onFinish={salvar} requiredMark={false}>
                     <Form.Item name="titulo" label="Título" rules={regras.titulo}>
@@ -244,6 +245,18 @@ export default function PainelNoticias({ noticias }) {
 
                     <Form.Item name="conteudo" label="Conteúdo completo" rules={regras.conteudo}>
                         <Input.TextArea autoSize={{ minRows: 6, maxRows: 14 }} />
+                    </Form.Item>
+
+                    <Form.Item
+                        name="fonte"
+                        label="Fonte (nome ou URL)"
+                        rules={regras.fonte}
+                    >
+                        <Input
+                            showCount
+                            maxLength={500}
+                            placeholder="Ex.: Agência Brasil ou https://..."
+                        />
                     </Form.Item>
 
                     <div className={styles.linhaForm}>
@@ -303,6 +316,11 @@ export default function PainelNoticias({ noticias }) {
                             />
                         )}
                         <p className={styles.resumo}>{visualizando.resumo}</p>
+                        {visualizando.fonte && (
+                            <p className={styles.data}>
+                                Fonte: {visualizando.fonte}
+                            </p>
+                        )}
                         <p className={styles.texto}>{visualizando.conteudo}</p>
                     </article>
                 )}
