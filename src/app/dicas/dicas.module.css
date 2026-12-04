@@ -1,7 +1,5 @@
-/* tema escuro, no mesmo estilo da página Sobre nós */
 .hero,
 .main {
-    /* mesma cor da base da imagem da hero, para não ter emenda */
     --fundo: #001329;
     --card: #0a2238;
     --borda: #18405c;
@@ -11,11 +9,10 @@
     --verde: #5cf08a;
 }
 
-/* ---------- HERO ---------- */
 .hero {
     position: relative;
     width: 100%;
-    height: min(37.5vw, 760px); /* mesma proporção da imagem (2048 x 768) */
+    height: min(37.5vw, 760px);
     min-height: 460px;
     overflow: hidden;
     isolation: isolate;
@@ -28,7 +25,6 @@
     object-position: center bottom;
 }
 
-/* escurece o topo (para o texto) e funde a base com o fundo da página */
 .hero::before,
 .hero::after {
     position: absolute;
@@ -53,7 +49,7 @@
 
 .heroContent {
     position: absolute;
-    top: 5rem; /* logo abaixo da Navbar, no céu (sem cobrir o mascote) */
+    top: 5rem;
     left: 50%;
     width: min(100% - 2rem, 760px);
     translate: -50% 0;
@@ -64,13 +60,12 @@
 
 .heroContent h1 {
     margin-top: 4rem;
-    font-size: min(9vw, clamp(3rem, 7vw, 5.2rem)); /* min(9vw) faz caber no celular */
+    font-size: min(9vw, clamp(3rem, 7vw, 5.2rem));
     font-weight: 400;
     line-height: 1.1;
     letter-spacing: 0.08em;
 }
 
-/* ---------- CONTEÚDO ---------- */
 .main {
     padding: 3rem 1.5rem 7rem;
     background: var(--fundo);
@@ -108,7 +103,6 @@
     opacity: 0.7;
 }
 
-/* ---------- ÁREA DE ESTUDO ---------- */
 .estudo {
     display: grid;
     grid-template-columns: 200px minmax(0, 680px);
@@ -155,7 +149,6 @@
     min-width: 0;
 }
 
-/* progresso */
 .progresso {
     display: flex;
     align-items: center;
@@ -187,7 +180,6 @@
     transition: width 0.4s ease;
 }
 
-/* ---------- FLASHCARD ---------- */
 .flashcard {
     width: 100%;
     height: 380px;
@@ -273,7 +265,6 @@
     font-weight: 800;
 }
 
-/* miolo centralizado do cartão */
 .centro {
     display: flex;
     flex: 1;
@@ -339,7 +330,6 @@
     color: #bff3c5;
 }
 
-/* ---------- NAVEGAÇÃO ---------- */
 .navegacao {
     display: flex;
     align-items: center;
@@ -412,7 +402,6 @@
     }
 }
 
-/* ---------- RESPONSIVO ---------- */
 @media (max-width: 760px) {
     .estudo {
         grid-template-columns: minmax(0, 1fr);

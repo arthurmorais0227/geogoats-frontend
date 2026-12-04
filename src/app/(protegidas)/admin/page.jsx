@@ -5,13 +5,15 @@ import { climateCrisis } from '@/app/fonts';
 import Navbar from '@/components/Navbar';
 import PainelNoticias from '@/components/PainelNoticias';
 import styles from '@/components/PainelNoticias.module.css';
+import TituloAnimado from '@/components/TituloAnimado';
 
 export const metadata = { title: 'Painel admin | GeoGoats' };
 
 export default async function Admin() {
     const user = await currentUser();
     // confere de novo aqui (o proxy sozinho não basta)
-    if (user?.publicMetadata?.role !== 'admin') redirect('/');
+    if (!user) redirect('/login?redirect_url=/admin');
+    if (user.publicMetadata?.role !== 'admin') redirect('/sem-acesso');
 
     let noticias = [];
     let erro = '';
@@ -33,7 +35,9 @@ export default async function Admin() {
                 <Navbar />
                 <div className={styles.heroContent}>
                     <span className={styles.selo}>Painel administrativo</span>
-                    <h1 className={climateCrisis.className}>NOTÍCIAS</h1>
+                    <TituloAnimado className={climateCrisis.className}>
+                        NOTÍCIAS
+                    </TituloAnimado>
                     <p>
                         Olá, {user.firstName ?? 'admin'}! Cadastre, edite e exclua as notícias do
                         portal.

@@ -2,13 +2,17 @@ import { SignIn } from '@clerk/nextjs';
 import TelaAuth from '@/components/TelaAuth';
 import { aparenciaAuth } from '@/lib/aparenciaAuth';
 
+export const metadata = { title: 'Login do administrador | GeoGoats' };
+
+// Login exclusivo dos administradores (o portal é público para os visitantes)
 export default function Login() {
     return (
         <TelaAuth
             titulo="Bem-vindo de volta!"
-            subtitulo="Cada canto do planeta guarda uma descoberta. Sua próxima jornada começa aqui."
+            subtitulo="Entre com sua conta de administrador para gerenciar as notícias do portal."
         >
-            <SignIn appearance={aparenciaAuth} />
+            {/* depois de entrar vai para o painel (ou para a página que pediu o login) */}
+            <SignIn appearance={aparenciaAuth} fallbackRedirectUrl="/admin" />
         </TelaAuth>
     );
 }

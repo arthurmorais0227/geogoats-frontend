@@ -49,10 +49,12 @@ function falha(error) {
     };
 }
 
-// a página pública de notícias e o painel mostram os dados novos na hora
+// a Home, a lista, a página de cada notícia e o painel mostram os dados novos na hora
 function atualizarPaginas() {
+    revalidatePath('/');
     revalidatePath('/admin');
     revalidatePath('/noticias');
+    revalidatePath('/noticias/[id]', 'page');
     revalidatePath('/api/noticias');
 }
 

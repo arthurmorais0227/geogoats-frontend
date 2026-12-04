@@ -1,11 +1,19 @@
 import axios from 'axios';
 import Image from 'next/image';
-import { Dosis } from 'next/font/google';
+import {
+    Compass,
+    FileText,
+    Flag,
+    Handshake,
+    MapIcon,
+    ShieldCheck,
+} from 'lucide-react';
 import Navbar from '@/components/Navbar';
-import { climateCrisis } from '../fonts';
+import ScrollEffects from '@/components/ScrollEffects';
+import CardEstagio from '@/components/CardEstagio';
+import { climateCrisis, dosis, kalam } from '../fonts';
 import styles from './estagio.module.css';
-
-const dosis = Dosis({ subsets: ['latin'], weight: ['700', '800'] });
+import TituloAnimado from '@/components/TituloAnimado';
 
 export const revalidate = 60;
 
@@ -14,47 +22,97 @@ export const metadata = {
     description: 'Informações sobre estágio e direitos de estudantes.',
 };
 
-const contornoNuvem =
-    'M0 760V130a63 63 0 1 1 100 52a101 101 0 0 1 170 109a56 56 0 1 1 95 30a123 123 0 0 1 220 108a66 66 0 1 1 115 24a96 96 0 0 1 180 67a59 59 0 1 1 105 7a123 123 0 0 1 240 51a67 67 0 1 1 120-8a48 48 0 0 1 95 18a57 57 0 1 1 100-18a85 85 0 0 1 170 2a56 56 0 1 1 95-29a111 111 0 0 1 220-29a70 70 0 1 1 115-48a93 93 0 0 1 180-46a67 67 0 1 1 105-59a130 130 0 0 1 240-99a82 82 0 1 1 120-83a53 53 0 0 1 95-49V760Z';
+// ===== Transição da hero: o canal da imagem continua até a main =====
+// água escura -> água clara com vitórias-régias -> margem (fundo da main).
+// As ondas têm 2880 de largura (duas vezes a tela) e se repetem a cada 1440:
+// a animação anda metade do SVG e volta pro começo sem emenda.
 
-function CamadaNuvens({ className }) {
-    return (
+// onda "senoidal" feita de curvas: amp = altura, periodo = largura de uma onda
+const onda = (y, amp, periodo) =>
+    `M0 60V${y}q${periodo / 4} ${-amp} ${periodo / 2} 0` +
+    `t${periodo / 2} 0`.repeat((2880 / periodo) * 2 - 1) +
+    'V60Z';
+
+// repete cada elemento nas duas metades da onda
+const nasDuasMetades = (lista) => lista.flatMap((x) => [x, x + 1440]);
+
+// vitória-régia vista de lado: elipse com o "cortezinho" da folha
+const vitoriaRegia = (x, y, r) => {
+    const ry = r * 0.36;
+    const ponto = (graus) => {
+        const rad = (graus * Math.PI) / 180;
+        return `${x + r * Math.cos(rad)} ${y - ry * Math.sin(rad)}`;
+    };
+    return `M${x} ${y}L${ponto(8)}A${r} ${ry} 0 1 1 ${ponto(42)}Z`;
+};
+
+const REGIAS = [
+    [160, 30, 30],
+    [560, 34, 20],
+    [930, 28, 26],
+    [1250, 33, 18],
+];
+
+// brilhos do sol na água
+const BRILHOS = [90, 420, 700, 1010, 1300];
+
+const CAMADAS = [
+    {
+        nome: 'aguaFundo',
+        path: onda(30, 9, 360),
+        extra: (
+            <g className={styles.brilho}>
+                {nasDuasMetades(BRILHOS).map((x) => (
+                    <path key={x} d={`M${x} 44h46m20 0h12`} />
+                ))}
+            </g>
+        ),
+    },
+    {
+        nome: 'aguaFrente',
+        path: onda(30, 12, 480),
+        // desenhadas depois da água: ficam boiando por cima
+        depois: (
+            <g className={styles.regia}>
+                {REGIAS.flatMap(([x, y, r]) =>
+                    [x, x + 1440].map((px) => (
+                        <path key={px} d={vitoriaRegia(px, y, r)} />
+                    )),
+                )}
+            </g>
+        ),
+    },
+    {
+        nome: 'margem',
+        path: onda(32, 6, 720),
+    },
+];
+
+function TransicaoCanal() {
+    return CAMADAS.map(({ nome, path, extra, depois }) => (
         <div
-            className={`${styles.camadaNuvens} ${className}`}
+            key={nome}
+            className={`${styles.camada} ${styles[nome]}`}
             aria-hidden="true"
         >
-            <svg viewBox="0 0 2880 760" aria-hidden="true">
-                <path d={contornoNuvem} />
+            <svg viewBox="0 0 2880 60" preserveAspectRatio="none">
+                {extra}
+                <path d={path} />
+                {depois}
             </svg>
             <span />
         </div>
+    ));
+}
+
+// etiqueta no topo de cada nota do mural ("Missão 1", "Fique ligado"...)
+function Etiqueta({ Icone, children }) {
+    return (
+        <span className={`${styles.etiqueta} ${dosis.className}`}>
+            <Icone size={13} strokeWidth={2.4} aria-hidden="true" />
+            {children}
+        </span>
     );
-}
-
-function obterUrlInscricao(valor) {
-    if (typeof valor !== 'string' || !valor.trim()) {
-        return null;
-    }
-
-    try {
-        const url = new URL(valor);
-        return ['http:', 'https:'].includes(url.protocol) ? url.href : null;
-    } catch {
-        return null;
-    }
-}
-
-function formatarData(data) {
-    const dataPublicacao = new Date(data);
-
-    if (Number.isNaN(dataPublicacao.getTime())) {
-        return null;
-    }
-
-    return new Intl.DateTimeFormat('pt-BR', {
-        dateStyle: 'medium',
-        timeZone: 'UTC',
-    }).format(dataPublicacao);
 }
 
 export default async function EstagioPage() {
@@ -63,7 +121,9 @@ export default async function EstagioPage() {
 
     try {
         if (!process.env.API_URL || !process.env.API_KEY) {
-            throw new Error('Configure API_URL e API_KEY para carregar estágios.');
+            throw new Error(
+                'Configure API_URL e API_KEY para carregar estágios.',
+            );
         }
 
         const resposta = await axios.get(`${process.env.API_URL}/estagios`, {
@@ -72,7 +132,9 @@ export default async function EstagioPage() {
         });
 
         if (!Array.isArray(resposta.data)) {
-            throw new Error('A API de estágios retornou um formato inesperado.');
+            throw new Error(
+                'A API de estágios retornou um formato inesperado.',
+            );
         }
 
         estagios = resposta.data;
@@ -90,30 +152,36 @@ export default async function EstagioPage() {
 
     return (
         <>
+            <ScrollEffects />
+
             <header className={styles.hero}>
                 <Navbar />
                 <Image
-                    src="/images/mascote-rua.png"
-                    alt="nosso querido globinho andando na rua da cidade"
-                    width={2560}
-                    height={1441}
+                    src="/images/estagio-hero.png"
+                    alt="Mascote do GeoGoats andando numa ponte sobre um canal, com a cidade ao fundo"
+                    width={1881}
+                    height={836}
                     priority
                     unoptimized
                     className={styles.heroImage}
                 />
                 <div className={styles.heroContent}>
-                    <h1 className={climateCrisis.className}>ESTÁGIOS</h1>
+                    <TituloAnimado className={climateCrisis.className}>
+                        ESTÁGIOS
+                    </TituloAnimado>
                 </div>
-                <CamadaNuvens className={styles.nuvensFundo} />
-                <CamadaNuvens className={styles.nuvensFrente} />
+                <TransicaoCanal />
             </header>
 
             <main className={styles.main}>
-                <section className={styles.mural} aria-label="Mural de estágios">
+                <section
+                    className={`${styles.mural} ${kalam.className}`}
+                    aria-label="Mural de estágios"
+                >
                     <article className={`${styles.nota} ${styles.notaMissao}`}>
                         <span className={styles.tachinha} aria-hidden="true" />
-                        <p className={styles.rotulo}>Missão Principal</p>
-                        <h2>Missão: Descobrir o que é estágio</h2>
+                        <Etiqueta Icone={Compass}>Missão 1</Etiqueta>
+                        <h2>Descobrir o que é estágio</h2>
                         <Image
                             src="/images/mochila.png"
                             alt="Ilustração de uma mochila"
@@ -122,64 +190,109 @@ export default async function EstagioPage() {
                             className={styles.mochila}
                         />
                         <p className={styles.legenda}>
-                            Experiência de aprendizado no trabalho real, ligada ao teu curso.
+                            Experiência de aprendizado no trabalho real, ligada
+                            ao seu curso.
                         </p>
                     </article>
 
-                    <article className={`${styles.nota} ${styles.notaDireitos}`}>
+                    <article
+                        className={`${styles.nota} ${styles.notaDireitos}`}
+                    >
                         <span className={styles.tachinha} aria-hidden="true" />
-                        <h2>Direitos no estágio</h2>
+                        <Etiqueta Icone={ShieldCheck}>Fique ligado</Etiqueta>
+                        <h2>Seus direitos no estágio</h2>
                         <ul>
                             <li>Até 6h por dia / 30h semanais</li>
-                            <li>Bolsa e auxílio transporte no estágio não obrigatório</li>
-                            <li>Seguro contra acidentes. Recesso de 30 dias por ano</li>
-                            <li>Supervisor e orientador</li>
+                            <li>
+                                Bolsa e auxílio-transporte no estágio não
+                                obrigatório
+                            </li>
+                            <li>Seguro contra acidentes</li>
+                            <li>Recesso de 30 dias por ano</li>
+                            <li>
+                                Supervisor na empresa e orientador na escola
+                            </li>
                         </ul>
                     </article>
 
-                    <div className={`${styles.nota} ${styles.notaAmarela}`}>
-                        <span className={styles.tachinha} />
-                        <h2>Missão: Explorar as áreas de atuação</h2>
+                    <article className={`${styles.nota} ${styles.notaAmarela}`}>
+                        <span className={styles.tachinha} aria-hidden="true" />
+                        <Etiqueta Icone={MapIcon}>Missão 2</Etiqueta>
+                        <h2>Explorar as áreas de atuação</h2>
                         <ul>
-                            <li>Mapeamento, Cartografia e Geoprocessamento (SIG)</li>
+                            <li>
+                                Mapeamento, Cartografia e Geoprocessamento (SIG)
+                            </li>
                             <li>Licenciamento e consultoria ambiental</li>
                             <li>Planejamento urbano e defesa civil</li>
-                            <li>Apoio pedagógico em escolas e cursinhos</li>
                         </ul>
-                    </div>
-                    <div className={`${styles.nota} ${styles.notaBranca}`}>
-                        <span className={styles.tachinha} />
-                        <h2>Missão: Conquistar a vaga</h2>
-                        <ul>
-                            <li>Pesquise sobre a empresa ou órgão público antes da entrevista</li>
-                            <li>Mostre curiosidade e vontade de aprender na prática</li>
-                            <li>Lembre-se: ninguém espera que você saiba tudo no primeiro dia!</li>
-                        </ul>
-                    </div>
-                    <div className={`${styles.nota} ${styles.notaAzul}`}>
-                        <span className={styles.tachinha} />
-                        <h2>Missão: Preparar seu equipamento (Currículo)</h2>
-                        <ul>
-                            <li>Destaque seus projetos escolares e feiras de ciências</li>
-                            <li>Liste conhecimentos em ferramentas digitais (Excel, Google Earth, QGIS)</li>
-                            <li>Mostre interesse por atualidades, meio ambiente e trabalho em equipe</li>
-                        </ul>
-                    </div>
-                    <div className={`${styles.nota} ${styles.notaLarga}`}>
-                        <span className={styles.tachinha} />
-                        <span className={`${styles.tachinha} ${styles.tachinhaInferior}`} />
-                        <h2>Missão Final: Onde encontrar oportunidades?</h2>
-                        <ul>
-                            <li><strong>Agentes de Integração:</strong> CIEE, IEL, Nube e Super Estágios (cadastre seu perfil gratuitamente).</li>
-                            <li><strong>Órgãos Públicos:</strong> Prefeituras, Secretarias de Meio Ambiente, IBGE e Defesa Civil.</li>
-                            <li><strong>Setor Privado:</strong> Consultorias ambientais, empresas de geotecnologia, agronegócio e escolas.</li>
-                            <li><strong>Dica extra:</strong> Fique de olho no mural da sua escola ou faculdade!</li>
-                        </ul>
-                    </div>
+                    </article>
 
+                    <article className={`${styles.nota} ${styles.notaAzul}`}>
+                        <span className={styles.tachinha} aria-hidden="true" />
+                        <Etiqueta Icone={FileText}>Missão 3</Etiqueta>
+                        <h2>Preparar seu equipamento (currículo)</h2>
+                        <ul>
+                            <li>
+                                Destaque projetos escolares e feiras de ciências
+                            </li>
+                            <li>
+                                Liste ferramentas digitais (Excel, Google Earth,
+                                QGIS)
+                            </li>
+                            <li>
+                                Mostre interesse por atualidades, meio ambiente
+                                e trabalho em equipe
+                            </li>
+                        </ul>
+                    </article>
+
+                    <article className={`${styles.nota} ${styles.notaBranca}`}>
+                        <span className={styles.tachinha} aria-hidden="true" />
+                        <Etiqueta Icone={Handshake}>Missão 4</Etiqueta>
+                        <h2>Conquistar a vaga</h2>
+                        <ul>
+                            <li>
+                                Pesquise sobre a empresa antes da entrevista
+                            </li>
+                            <li>Mostre curiosidade e vontade de aprender</li>
+                            <li>
+                                Ninguém espera que você saiba tudo no primeiro
+                                dia!
+                            </li>
+                        </ul>
+                    </article>
+
+                    <article className={`${styles.nota} ${styles.notaLarga}`}>
+                        <span className={styles.tachinha} aria-hidden="true" />
+                        <Etiqueta Icone={Flag}>Missão final</Etiqueta>
+                        <h2>Onde encontrar oportunidades?</h2>
+                        <ul className={styles.listaDuasColunas}>
+                            <li>
+                                <strong>Agentes de integração:</strong> CIEE,
+                                IEL, Nube e Super Estágios (cadastro gratuito)
+                            </li>
+                            <li>
+                                <strong>Órgãos públicos:</strong> prefeituras,
+                                secretarias de meio ambiente, IBGE e Defesa
+                                Civil
+                            </li>
+                            <li>
+                                <strong>Setor privado:</strong> consultorias
+                                ambientais, geotecnologia, agronegócio e escolas
+                            </li>
+                            <li>
+                                <strong>Dica extra:</strong> fique de olho no
+                                mural da sua escola ou faculdade!
+                            </li>
+                        </ul>
+                    </article>
                 </section>
 
-                <aside className={styles.saudacao} aria-label="Dica sobre estágios">
+                <aside
+                    className={styles.saudacao}
+                    aria-label="Dica sobre estágios"
+                >
                     <div className={styles.mascote}>
                         <Image
                             src="/images/mascote-pidao.webp"
@@ -190,8 +303,9 @@ export default async function EstagioPage() {
                         />
                     </div>
                     <div className={`${styles.balao} ${dosis.className}`}>
-                        O estágio é a sua primeira expedição no mercado de trabalho! Complete as
-                        missões acima para preparar sua mochila e boa viagem!
+                        O estágio é a sua primeira expedição no mercado de
+                        trabalho! Complete as missões acima para preparar sua
+                        mochila e boa viagem!
                     </div>
                 </aside>
 
@@ -199,7 +313,9 @@ export default async function EstagioPage() {
                     className={styles.oportunidades}
                     aria-labelledby="oportunidades-title"
                 >
-                    <h2 id="oportunidades-title">Oportunidades de estágio</h2>
+                    <h2 id="oportunidades-title" className={dosis.className}>
+                        Oportunidades de estágio
+                    </h2>
 
                     {carregamentoFalhou ? (
                         <p className={styles.mensagemEstagios} role="alert">
@@ -207,76 +323,17 @@ export default async function EstagioPage() {
                         </p>
                     ) : estagios.length === 0 ? (
                         <p className={styles.mensagemEstagios} role="status">
-                            Nenhuma oportunidade de estágio disponível no momento.
+                            Nenhuma oportunidade de estágio disponível no
+                            momento.
                         </p>
                     ) : (
                         <div className={styles.estagiosGrid}>
-                            {estagios.map((estagio) => {
-                                const urlInscricao = obterUrlInscricao(
-                                    estagio.urlInscricao,
-                                );
-                                const dataPublicacao = formatarData(
-                                    estagio.dataPublicacao,
-                                );
-
-                                return (
-                                    <article
-                                        className={styles.estagioCard}
-                                        key={estagio.id}
-                                    >
-                                        <h3>{estagio.titulo}</h3>
-                                        {estagio.empresa && (
-                                            <p>
-                                                <strong>Empresa:</strong>{' '}
-                                                {estagio.empresa}
-                                            </p>
-                                        )}
-                                        <p>{estagio.descricao}</p>
-                                        {Array.isArray(
-                                            estagio.cursosRelacionados,
-                                        ) &&
-                                            estagio.cursosRelacionados.length >
-                                                0 && (
-                                                <p>
-                                                    <strong>
-                                                        Cursos relacionados:
-                                                    </strong>{' '}
-                                                    {estagio.cursosRelacionados.join(
-                                                        ', ',
-                                                    )}
-                                                </p>
-                                            )}
-                                        {estagio.requisitos && (
-                                            <p>
-                                                <strong>Requisitos:</strong>{' '}
-                                                {estagio.requisitos}
-                                            </p>
-                                        )}
-                                        {dataPublicacao && (
-                                            <p className={styles.dataPublicacao}>
-                                                <time
-                                                    dateTime={
-                                                        estagio.dataPublicacao
-                                                    }
-                                                >
-                                                    Publicado em{' '}
-                                                    {dataPublicacao}
-                                                </time>
-                                            </p>
-                                        )}
-                                        {urlInscricao && (
-                                            <a
-                                                className={styles.linkInscricao}
-                                                href={urlInscricao}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                            >
-                                                Inscreva-se
-                                            </a>
-                                        )}
-                                    </article>
-                                );
-                            })}
+                            {estagios.map((estagio) => (
+                                <CardEstagio
+                                    key={estagio.id}
+                                    estagio={estagio}
+                                />
+                            ))}
                         </div>
                     )}
                 </section>

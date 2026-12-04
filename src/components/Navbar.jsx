@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Menu, X } from 'lucide-react';
-import { SignInButton, SignUpButton, UserButton, useUser } from '@clerk/nextjs';
+import { LockKeyhole, Menu, X } from 'lucide-react';
+import { UserButton, useUser } from '@clerk/nextjs';
 import { Component } from '@/components/ui/liquid-glass';
 import { ACESSO } from '@/lib/acesso';
 import styles from './Navbar.module.css';
@@ -20,6 +20,9 @@ const links = [
     { href: '/videos', label: 'Vídeos' },
     { href: '/sobre', label: 'Sobre nós' },
 ];
+
+// nome que aparece no menu para cada área protegida (chaves de ACESSO)
+const NOMES_AREAS = { admin: 'Painel' };
 
 export default function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
@@ -70,28 +73,26 @@ export default function Navbar() {
                 </Component>
 
                 <div className={styles.conta}>
-                    {!isSignedIn ? (
-                        <>
-                            <SignInButton mode="modal">
-                                <button type="button" className={styles.navLink}>
-                                    Entrar
-                                </button>
-                            </SignInButton>
-                            <SignUpButton mode="modal">
-                                <button type="button" className={styles.navLink}>
-                                    Cadastrar
-                                </button>
-                            </SignUpButton>
-                        </>
-                    ) : (
+                    {isSignedIn ? (
                         <>
                             {areas.map((rota) => (
                                 <Link key={rota} href={`/${rota}`} className={styles.navLink}>
-                                    {rota}
+                                    {NOMES_AREAS[rota] ?? rota}
                                 </Link>
                             ))}
                             <UserButton />
                         </>
+                    ) : (
+                        // acesso discreto para o administrador (visitantes não precisam de login)
+                        // /admin sem login → proxy manda para /login → depois volta para o painel
+                        <Link
+                            href="/admin"
+                            className={styles.botaoAdmin}
+                            aria-label="Área do administrador"
+                            title="Área do administrador"
+                        >
+                            <LockKeyhole size={17} aria-hidden="true" />
+                        </Link>
                     )}
                 </div>
 
@@ -120,6 +121,17 @@ export default function Navbar() {
                                         onClick={() => setMenuOpen(false)}
                                     >
                                         {link.label}
+                                    </Link>
+                                </li>
+                            ))}
+                            {areas.map((rota) => (
+                                <li key={rota}>
+                                    <Link
+                                        href={`/${rota}`}
+                                        className={styles.mobileDrawerLink}
+                                        onClick={() => setMenuOpen(false)}
+                                    >
+                                        {NOMES_AREAS[rota] ?? rota}
                                     </Link>
                                 </li>
                             ))}

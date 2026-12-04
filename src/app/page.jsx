@@ -8,16 +8,21 @@ import {
     Earth,
     Flame,
     Globe,
+    Leaf,
     Map as MapIcon,
     Mountain,
+    Newspaper,
     Search,
     SearchX,
     Users,
+    Waves,
 } from 'lucide-react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import Image from 'next/image';
-import { useRef, useState } from 'react';
+import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
 import CardConteudo from '@/components/CardConteudo';
+import CardNoticia from '@/components/CardNoticia';
 import Navbar from '@/components/Navbar';
 import ScrollEffects from '@/components/ScrollEffects';
 import { climateCrisis } from './fonts';
@@ -115,9 +120,40 @@ const troca = {
     transition: { duration: 0.25 },
 };
 
+const iconesNoticia = [Leaf, Earth, Waves];
+const QTD_NOTICIAS_RECENTES = 3;
+
 export default function Page() {
     const raizRef = useRef(null);
     const [termo, setTermo] = useState('');
+    const [recentes, setRecentes] = useState([]);
+    const [carregandoNoticias, setCarregandoNoticias] = useState(true);
+
+    // ===== Notícias recentes (a rota /api/noticias já devolve da mais nova para a mais antiga) =====
+    useEffect(() => {
+        const controller = new AbortController();
+
+        async function carregarRecentes() {
+            try {
+                const resp = await fetch('/api/noticias', {
+                    signal: controller.signal,
+                });
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                const dados = await resp.json();
+                if (Array.isArray(dados)) {
+                    setRecentes(dados.slice(0, QTD_NOTICIAS_RECENTES));
+                }
+            } catch (error) {
+                if (error.name === 'AbortError') return;
+                console.error('Erro ao buscar notícias recentes:', error.message);
+            } finally {
+                if (!controller.signal.aborted) setCarregandoNoticias(false);
+            }
+        }
+
+        carregarRecentes();
+        return () => controller.abort();
+    }, []);
 
     const buscando = termo.trim() !== '';
     const resultados = buscando ? buscarConteudos(termo) : emAlta;
@@ -243,6 +279,44 @@ export default function Page() {
                                 />
                             ))}
                         </div>
+                    </section>
+
+                    <section className={styles.section}>
+                        <div className={styles.sectionHeader}>
+                            <h2 data-revelar-texto="letras">
+                                Notícias recentes
+                            </h2>
+                            <p data-revelar-texto="palavras">
+                                O que está acontecendo no mundo da Geografia.
+                            </p>
+                        </div>
+
+                        {carregandoNoticias ? (
+                            <p className={styles.semResultados}>
+                                <Newspaper size={20} />
+                                Carregando notícias...
+                            </p>
+                        ) : recentes.length === 0 ? (
+                            <p className={styles.semResultados}>
+                                <SearchX size={20} />
+                                Nenhuma notícia disponível no momento.
+                            </p>
+                        ) : (
+                            <div className={styles.cards}>
+                                {recentes.map((noticia, indice) => (
+                                    <CardNoticia
+                                        key={noticia.id}
+                                        indice={indice}
+                                        {...noticia}
+                                        Icon={iconesNoticia[indice % iconesNoticia.length]}
+                                    />
+                                ))}
+                            </div>
+                        )}
+
+                        <Link href="/noticias" className={styles.verTodas}>
+                            Ver todas as notícias <span aria-hidden="true">→</span>
+                        </Link>
                     </section>
 
                     <section className={styles.section}>

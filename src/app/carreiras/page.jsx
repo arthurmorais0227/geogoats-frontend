@@ -1,14 +1,11 @@
 import axios from 'axios';
-import { Dosis } from 'next/font/google';
 import Image from 'next/image';
 import CardCarreira from '@/components/CardCarreira';
 import Navbar from '@/components/Navbar';
 import TituloAnimado from '@/components/TituloAnimado';
 import ScrollEffects from '@/components/ScrollEffects';
-import { climateCrisis } from '../fonts';
+import { climateCrisis, dosis } from '../fonts';
 import styles from './page.module.css';
-
-const dosis = Dosis({ subsets: ['latin'], weight: ['700', '800'] });
 
 const coresCarreira = [
     '#83d2a3',
@@ -78,7 +75,7 @@ export default async function Page() {
                     </div>
 
                     <div className={styles.introText}>
-                        <h2 className={dosis.className} data-revelar-texto="letras">
+                        <h2 data-revelar-texto="letras">
                             Profissões ligadas à Geografia
                         </h2>
                     </div>
@@ -123,6 +120,7 @@ export default async function Page() {
                                 carreiras.map((carreira, indice) => (
                                     <CardCarreira
                                         key={carreira.id}
+                                        indice={indice}
                                         carreira={carreira}
                                         cor={
                                             coresCarreira[

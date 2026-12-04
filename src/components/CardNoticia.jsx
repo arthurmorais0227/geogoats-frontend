@@ -2,23 +2,20 @@
 
 import { motion } from 'motion/react';
 import Image from 'next/image';
-import { useState } from 'react';
-import ModalNoticia from '@/components/ModalNoticia';
+import Link from 'next/link';
 import styles from './CardNoticia.module.css';
 
-// Card de notícia: entrada/saída e deslize da busca + hover (Motion)
+// Card de notícia: entrada/saída e deslize da busca + hover (Motion).
+// "Leia a notícia" leva para a página da notícia (/noticias/[id]).
 export default function CardNoticia({
     indice = 0,
     id,
     titulo,
     resumo,
-    conteudo,
-    fonte,
     urlImagem,
     dataPublicacao,
     Icon,
 }) {
-    const [modalAberto, setModalAberto] = useState(false);
     const data = dataPublicacao
         ? new Date(dataPublicacao)
         : null;
@@ -82,32 +79,18 @@ export default function CardNoticia({
                     )}
                     <h3>{titulo}</h3>
                     <p>{resumo}</p>
-                    {conteudo && (
-                        <button
+                    {id != null && (
+                        <Link
                             className={styles.link}
-                            type="button"
-                            onClick={() => setModalAberto(true)}
+                            href={`/noticias/${id}`}
+                            aria-label={`Leia a notícia: ${titulo}`}
                         >
                             Leia a notícia{' '}
                             <span aria-hidden="true">→</span>
-                        </button>
+                        </Link>
                     )}
                 </div>
             </motion.article>
-            {modalAberto && (
-                <ModalNoticia
-                    noticia={{
-                        titulo,
-                        resumo,
-                        conteudo,
-                        fonte,
-                        urlImagem,
-                        dataPublicacao,
-                        id,
-                    }}
-                    onClose={() => setModalAberto(false)}
-                />
-            )}
         </motion.div>
     );
 }

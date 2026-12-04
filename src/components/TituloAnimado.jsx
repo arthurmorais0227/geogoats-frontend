@@ -7,8 +7,15 @@ import { useRef } from 'react';
 
 gsap.registerPlugin(useGSAP, SplitText);
 
-// Título da hero com a mesma entrada da home: as letras sobem uma a uma
-export default function TituloAnimado({ children, className }) {
+// Título da hero com a mesma entrada da home: as letras sobem uma a uma.
+// porPalavra: para títulos longos (ex.: notícias) sobe palavra por palavra,
+// senão a animação de um título de 90 letras demoraria ~5s.
+export default function TituloAnimado({
+    children,
+    className,
+    id,
+    porPalavra = false,
+}) {
     const tituloRef = useRef(null);
 
     useGSAP(
@@ -19,18 +26,18 @@ export default function TituloAnimado({ children, className }) {
             mm.add('(prefers-reduced-motion: no-preference)', () => {
                 // words + chars: as letras animam, mas a palavra nunca quebra no meio
                 const titulo = SplitText.create(tituloRef.current, {
-                    type: 'words,chars',
-                    mask: 'chars',
+                    type: porPalavra ? 'words' : 'words,chars',
+                    mask: porPalavra ? 'words' : 'chars',
                 });
 
                 // o título começa escondido pelo CSS (evita "piscar" antes do JS)
                 gsap.set(tituloRef.current, { autoAlpha: 1 });
 
-                gsap.from(titulo.chars, {
+                gsap.from(porPalavra ? titulo.words : titulo.chars, {
                     yPercent: 110,
-                    rotate: 8,
+                    rotate: porPalavra ? 4 : 8,
                     duration: 0.8,
-                    stagger: 0.05,
+                    stagger: porPalavra ? 0.06 : 0.05,
                     delay: 0.2,
                     ease: 'power3.out',
                 });
@@ -40,7 +47,7 @@ export default function TituloAnimado({ children, className }) {
     );
 
     return (
-        <h1 ref={tituloRef} className={className} data-titulo-animado>
+        <h1 ref={tituloRef} id={id} className={className} data-titulo-animado>
             {children}
         </h1>
     );

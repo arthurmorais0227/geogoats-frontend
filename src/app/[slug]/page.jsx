@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import styles from './page.module.css';
+import TituloAnimado from '@/components/TituloAnimado';
 
 const placeholders = {
     fisica: {
@@ -61,7 +62,9 @@ export default async function PlaceholderPage({ params }) {
                 className={styles.content}
                 aria-labelledby="placeholder-title"
             >
-                <h1 id="placeholder-title">{page.title}</h1>
+                <TituloAnimado id="placeholder-title">
+                    {page.title}
+                </TituloAnimado>
                 <p>
                     Esta seção ainda está em construção. Volte à página inicial
                     para acessar os conteúdos disponíveis.

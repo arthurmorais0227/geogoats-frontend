@@ -1,4 +1,4 @@
-import { ArrowUp, Compass, ExternalLink } from 'lucide-react';
+import { ArrowUp, Compass, ExternalLink, LockKeyhole } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { climateCrisis } from '@/app/fonts';
@@ -121,6 +121,10 @@ export default function Footer() {
                         >
                             Repositório <ExternalLink size={14} />
                         </a>
+                        {/* único acesso ao login: só administradores precisam entrar */}
+                        <Link href="/admin" className={styles.repo}>
+                            Área do administrador <LockKeyhole size={14} />
+                        </Link>
                         <a
                             href="#"
                             className={styles.topo}
