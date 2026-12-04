@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import Link from 'next/link';
 import { LockKeyhole, Menu, X } from 'lucide-react';
@@ -26,6 +27,11 @@ const NOMES_AREAS = { admin: 'Painel' };
 
 export default function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
+    // a header é renderizada direto no <body> (portal) depois que a página carrega.
+    // Assim ela sai de dentro do .hero de cada página, que tem overflow: hidden e
+    // isolation: isolate e fazia a header e o menu mobile ficarem por baixo da <main>.
+    const [montado, setMontado] = useState(false);
+    useEffect(() => setMontado(true), []);
 
     const { user, isSignedIn } = useUser();
     const areas = Object.keys(ACESSO).filter((rota) =>
@@ -41,7 +47,7 @@ export default function Navbar() {
         return () => window.removeEventListener('resize', fecharMenu);
     }, []);
 
-    return (
+    const header = (
         <div className={styles.header}>
             <div className={styles.container}>
                 <Link
@@ -141,4 +147,6 @@ export default function Navbar() {
             </div>
         </div>
     );
+
+    return montado ? createPortal(header, document.body) : header;
 }

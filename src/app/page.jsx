@@ -251,10 +251,10 @@ export default function Page() {
                     <section className={styles.section}>
                         <div className={styles.sectionHeader}>
                             <h2 data-revelar-texto="letras">
-                                Áreas da Geografia
+                                Notícias recentes
                             </h2>
                             <p data-revelar-texto="palavras">
-                                Explore natureza, sociedade e cartografia.
+                                O que está acontecendo no mundo da Geografia.
                             </p>
                         </div>
 
@@ -268,27 +268,6 @@ export default function Page() {
                                 width={700}
                                 height={745}
                             />
-                        </div>
-
-                        <div className={styles.cards}>
-                            {caminhos.map((card, indice) => (
-                                <CardConteudo
-                                    key={card.href}
-                                    indice={indice}
-                                    {...card}
-                                />
-                            ))}
-                        </div>
-                    </section>
-
-                    <section className={styles.section}>
-                        <div className={styles.sectionHeader}>
-                            <h2 data-revelar-texto="letras">
-                                Notícias recentes
-                            </h2>
-                            <p data-revelar-texto="palavras">
-                                O que está acontecendo no mundo da Geografia.
-                            </p>
                         </div>
 
                         {carregandoNoticias ? (
