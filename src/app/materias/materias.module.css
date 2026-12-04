@@ -212,6 +212,9 @@
 }
 
 .topics li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
     padding: 0.35rem 0.65rem;
     border: 1px solid rgba(74, 125, 92, 0.14);
     border-radius: 999px;
@@ -232,7 +235,14 @@
     color: var(--verde);
     font: inherit;
     font-weight: 700;
+    text-decoration: none;
     cursor: pointer;
+}
+
+.cardAction:focus-visible {
+    outline: 3px solid var(--verde);
+    outline-offset: 3px;
+    border-radius: 4px;
 }
 
 .cardAction span {
