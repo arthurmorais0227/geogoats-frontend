@@ -8,6 +8,7 @@ import ScrollEffects from '@/components/ScrollEffects';
 import { climateCrisis } from '../fonts';
 import styles from './videos.module.css';
 import TituloAnimado from '@/components/TituloAnimado';
+import { converterYoutube } from '@/lib/youtube';
 
 // ===== Transição da hero: a clareira da floresta "fecha" até a main =====
 // moitas escuras -> campina com florzinhas -> fundo da main.
@@ -79,29 +80,6 @@ const normalizar = (texto = '') =>
         .normalize('NFD')
         .replace(/\p{Diacritic}/gu, '')
         .toLowerCase();
-
-function converterYoutube(url) {
-    if (!url) return '';
-    try {
-        const u = new URL(url);
-        const host = u.hostname.replace(/^www\.|^m\./, '');
-        let id = '';
-
-        if (host === 'youtu.be') id = u.pathname.slice(1);
-        else if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
-            if (u.pathname === '/watch') id = u.searchParams.get('v') ?? '';
-            else if (/^\/(shorts|embed|live)\//.test(u.pathname))
-                id = u.pathname.split('/')[2];
-        }
-
-        id = id.split(/[?&/]/)[0];
-        return /^[\w-]{11}$/.test(id)
-            ? `https://www.youtube.com/embed/${id}`
-            : '';
-    } catch {
-        return '';
-    }
-}
 
 export default function VideosPage() {
     const [videos, setVideos] = useState([]);
