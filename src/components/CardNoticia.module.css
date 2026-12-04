@@ -1,4 +1,3 @@
-/* div de fora: entrada/saída e o deslize da busca (Motion) */
 .cardWrap {
     display: flex;
     --fundo: #e6fbdf;
@@ -26,7 +25,6 @@
     border-color: var(--verde);
 }
 
-/* ===== Arte do topo ===== */
 .artwork {
     position: relative;
     display: grid;
@@ -94,7 +92,6 @@
     letter-spacing: 0.12em;
 }
 
-/* ===== Texto ===== */
 .conteudo {
     display: flex;
     flex: 1;
@@ -133,10 +130,16 @@
     background: transparent;
     font-weight: 600;
     color: var(--verde);
+    text-decoration: none;
     cursor: pointer;
 }
 
-/* transform não funciona em elemento inline, então a seta vira inline-block */
+.link:focus-visible {
+    outline: 3px solid var(--verde);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
 .link span {
     display: inline-block;
     transition: translate 0.3s ease;

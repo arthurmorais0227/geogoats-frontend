@@ -99,8 +99,8 @@
 }
 
 .brand h1 {
-    font-size: min(9vw, clamp(3rem, 7vw, 5.2rem)); /* min(9vw) faz caber no celular */
-    font-weight: 400; /* a Climate Crisis só tem esse peso; 800 gera negrito falso */
+    font-size: min(9vw, clamp(3rem, 7vw, 5.2rem));
+    font-weight: 400;
     line-height: 1;
     letter-spacing: 2px;
     color: #fff;
@@ -113,7 +113,6 @@
     color: #9aa5a8;
 }
 
-/* ===== Conteúdo ===== */
 .main {
     display: flex;
     flex-direction: column;
@@ -123,10 +122,9 @@
     padding: 0 2rem 8rem;
     margin-top: -3rem;
     background-color: var(--fundo);
-    /* fica por cima da hero, então o título e os mascotes não são cortados */
     position: relative;
     z-index: 1;
-    overflow-x: clip; /* os mascotes entram de fora da tela sem criar scroll lateral */
+    overflow-x: clip;
 }
 
 .section {
@@ -174,7 +172,6 @@
     border-radius: 20px;
     text-decoration: none;
     color: var(--titulo);
-    /* hover/foco animados pelo Motion (CardConteudo.jsx) */
     flex: 1;
     outline: none;
 }
@@ -183,7 +180,6 @@
     border-color: var(--verde);
 }
 
-/* div de fora do card: entrada/saída e o deslize da busca (Motion) */
 .cardWrap {
     display: flex;
 }
@@ -214,12 +210,10 @@
     color: var(--verde);
 }
 
-/* transform não funciona em elemento inline, então a seta vira inline-block */
 .cardLink span {
     display: inline-block;
 }
 
-/* ===== Em alta ⇄ resultados da busca ===== */
 .search {
     display: flex;
     align-items: center;
@@ -283,8 +277,52 @@
     color: var(--subtitulo);
 }
 
-/* ===== Mascotes ===== */
-/* a div posiciona e faz a entrada; a imagem dentro dela flutua */
+.verTodas {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.6rem;
+    border-radius: 999px;
+    background-color: #319b50;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba(49, 155, 80, 0.25);
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.verTodas:hover {
+    background-color: #267c42;
+    transform: translateY(-2px);
+}
+
+.verTodas:focus-visible {
+    outline: 3px solid #278950;
+    outline-offset: 3px;
+}
+
+.verTodas span {
+    display: inline-block;
+    transition: translate 0.2s ease;
+}
+
+.verTodas:hover span {
+    translate: 4px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .verTodas,
+    .verTodas span {
+        transition: none;
+    }
+
+    .verTodas:hover {
+        transform: none;
+    }
+}
+
 .mascote {
     position: absolute;
     z-index: 1;
@@ -303,7 +341,6 @@
     animation: flutuar 3s ease-in-out infinite;
 }
 
-/* quando entra na tela (data-visivel é colocado pelo ScrollEffects) */
 .mascote[data-visivel="true"] {
     opacity: 1;
     translate: 0 0;
@@ -314,7 +351,6 @@
     width: 240px;
     top: 0;
     right: -6rem;
-    /* começa fora do lugar, à direita e inclinado */
     translate: 140px 60px;
     rotate: 18deg;
 }
@@ -337,7 +373,6 @@
     }
 }
 
-/* ===== Responsivo ===== */
 @media (max-width: 1250px) {
     .mascoteDireita {
         right: -1rem;
@@ -378,16 +413,12 @@
     }
 }
 
-/* ===== Entrada da hero (GSAP) =====
-   Começa escondida para não aparecer e "piscar" antes do JS animar.
-   Sem JS ou com menos movimento, essa regra não vale e tudo aparece normal. */
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
     .heroContent [data-hero] {
         visibility: hidden;
     }
 }
 
-/* ===== Acessibilidade: quem prefere menos movimento não vê as animações ===== */
 @media (prefers-reduced-motion: reduce) {
     .heroImage,
     .nuvensFrente {

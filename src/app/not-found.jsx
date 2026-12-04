@@ -4,6 +4,7 @@ import { ArrowLeft, Compass } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import styles from './not-found.module.css';
 import { climateCrisis } from './fonts';
+import TituloAnimado from '@/components/TituloAnimado';
 
 export default function NotFound() {
     return (
@@ -30,7 +31,12 @@ export default function NotFound() {
                         <Compass size={18} aria-hidden="true" />
                         404
                     </span>
-                    <h1 id="titulo-not-found" className={climateCrisis.className} >Você saiu do mapa</h1>
+                    <TituloAnimado
+                        id="titulo-not-found"
+                        className={climateCrisis.className}
+                    >
+                        Você saiu do mapa
+                    </TituloAnimado>
                     <p>
                         Erro 404. O endereço não corresponde a uma página do
                         GeoGoats.

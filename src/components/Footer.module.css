@@ -1,18 +1,15 @@
 .footer {
-    /* ====== PALETA — ajuste estas 5 variáveis para casar com o seu site ====== */
     --f-bg: #037260;
     --f-bg-escuro: #0a2c21;
     --f-texto: #f3eee2;
     --f-suave: rgba(243, 238, 226, 0.68);
     --f-destaque: #33EE6C;
-    /* ========================================================================= */
 
     position: relative;
     z-index: 2;
     margin-top: 1.3rem;
     color: var(--f-texto);
     background-color: var(--f-bg);
-    /* linhas de nível do relevo (estilo mapa topográfico) */
     background-image:
         repeating-radial-gradient(
             circle at 88% 18%,
@@ -45,7 +42,6 @@
     padding: 4rem 1.5rem 1.5rem;
 }
 
-/* mascote espiando por cima do relevo */
 .mascote {
     position: absolute;
     top: 0;
@@ -74,7 +70,6 @@
     gap: 2.5rem;
 }
 
-/* ---------- marca ---------- */
 .logo {
     display: inline-flex;
     align-items: center;
@@ -126,7 +121,6 @@
     background: rgba(255, 255, 255, 0.05);
 }
 
-/* ---------- colunas de links ---------- */
 .coluna h3 {
     position: relative;
     margin: 0 0 1.1rem;
@@ -186,7 +180,6 @@
     width: 14px;
 }
 
-/* ---------- barra inferior ---------- */
 .rodape {
     display: flex;
     flex-wrap: wrap;
@@ -268,7 +261,6 @@
     transform: translateY(-4px);
 }
 
-/* ---------- responsivo ---------- */
 @media (max-width: 960px) {
     .grid {
         grid-template-columns: 1fr 1fr;

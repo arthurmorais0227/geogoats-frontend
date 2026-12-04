@@ -9,6 +9,7 @@
 }
 
 .hero {
+    --u: max(1vw, 5.5px);
     position: relative;
     width: 100%;
     background-color: #01151a;
@@ -20,51 +21,94 @@
     display: block;
     width: 100%;
     height: auto;
-    min-height: 520px;
+    min-height: max(520px, 40vw);
     object-fit: cover;
     object-position: center bottom;
+    transform: translateY(calc(min(var(--scroll, 0), 900) * 0.35px));
+    will-change: transform;
 }
 
-.camadaNuvens {
+.camada {
     position: absolute;
-    left: -5%;
-    width: 110%;
-    pointer-events: none;
-}
-
-.camadaNuvens svg {
-    display: block;
+    left: 0;
     width: 100%;
-    height: auto;
-    fill: currentColor;
+    overflow: hidden;
+    color: var(--cor);
+    pointer-events: none;
+    will-change: transform;
+    transform: translateY(calc(min(var(--scroll, 0), 900) * var(--vel) * -1px));
 }
 
-.camadaNuvens span {
+.camada svg {
+    display: block;
+    width: 200%;
+    height: calc(4.17 * var(--u));
+    fill: currentColor;
+    animation: correnteza var(--duracao) linear infinite;
+    animation-direction: var(--sentido, normal);
+}
+
+.camada span {
     display: block;
     height: 100vh;
     margin-top: -1px;
     background-color: currentColor;
 }
 
-.nuvensFundo {
-    top: calc(100% - 23vw - 3rem);
-    z-index: 3;
-    color: #cfeac8;
-    transform: scaleX(-1);
+@keyframes correnteza {
+    to {
+        transform: translateX(-50%);
+    }
 }
 
-.nuvensFrente {
-    top: calc(100% - 22vw - 3rem);
+.aguaFundo {
+    --cor: #2f9e93;
+    --vel: 0.12;
+    --duracao: 26s;
+    top: calc(100% - 6.2 * var(--u));
+    z-index: 3;
+    filter: drop-shadow(0 -3px 8px rgba(1, 40, 38, 0.25));
+}
+
+.aguaFrente {
+    --cor: #62cdb8;
+    --vel: 0.2;
+    --duracao: 18s;
+    --sentido: reverse;
+    top: calc(100% - 4.4 * var(--u));
     z-index: 4;
-    color: var(--fundo);
-    filter: drop-shadow(0 -6px 14px rgba(1, 21, 26, 0.18));
+    filter: drop-shadow(0 -3px 8px rgba(1, 40, 38, 0.2));
+}
+
+.brilho path {
+    fill: none;
+    stroke: rgba(230, 255, 245, 0.55);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.regia {
+    fill: #3fae5e;
+    stroke: #8fe39a;
+    stroke-width: 2;
+}
+
+.margem {
+    --cor: var(--fundo);
+    --vel: 0.3;
+    --duracao: 40s;
+    top: calc(100% - 2.6 * var(--u));
+    z-index: 5;
+    filter: drop-shadow(0 -4px 10px rgba(1, 40, 38, 0.22));
 }
 
 .heroContent {
     position: absolute;
     inset: 0;
     z-index: 2;
-    padding-top: 12rem;
+    padding-top: 9rem;
+    translate: 0 calc(min(var(--scroll, 0), 900) * 0.25px);
+    opacity: calc(1 - var(--scroll, 0) / 500);
     color: #fff;
     text-align: center;
     text-shadow: 0 2px 18px rgba(1, 21, 26, 0.55);
@@ -72,7 +116,7 @@
 }
 
 .heroContent h1 {
-    font-size: min(9vw, clamp(3rem, 7vw, 5.2rem)); /* min(9vw) faz caber no celular */
+    font-size: min(9vw, clamp(3rem, 7vw, 5.2rem));
     font-weight: 400;
     line-height: 1;
     letter-spacing: 0.08em;
@@ -83,15 +127,14 @@
 .main {
     position: relative;
     z-index: 1;
-    padding: 2rem 2rem 7rem;
-    margin-top: -3rem;
+    padding: 1.5rem 2rem 7rem;
     background: var(--fundo);
 }
 
 .mural {
     position: relative;
     width: min(1200px, 100%);
-    aspect-ratio: 1.28;
+    aspect-ratio: 1.12; /* mais alto: as notas ganharam letra maior */
     margin: 0 auto;
     overflow: hidden;
     border: clamp(8px, 1.2vw, 15px) solid #79502f;
@@ -149,59 +192,118 @@
     pointer-events: none;
 }
 
+/* ===== Notas do mural ===== */
 .nota {
     position: absolute;
     z-index: 1;
     display: flex;
     flex-direction: column;
-    padding: 4.5% 4%;
-    border-radius: 12px;
-    color: #24211f;
+    gap: 0.55rem;
+    padding: 2.6% 2.4% 2.4%;
+    border-radius: 6px 6px 14px 6px;
+    color: #2b2622;
     box-shadow:
-        0 12px 7px rgba(66, 42, 25, 0.32),
+        0 14px 10px -6px rgba(66, 42, 25, 0.38),
         0 3px 4px rgba(66, 42, 25, 0.2);
+    transform: rotate(var(--giro, 0deg));
+    transition:
+        transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.35s ease;
 }
 
+/* ao passar o mouse a nota "desgruda" um pouco do mural e se endireita */
+.nota:hover {
+    z-index: 3;
+    box-shadow:
+        0 26px 22px -10px rgba(66, 42, 25, 0.42),
+        0 6px 8px rgba(66, 42, 25, 0.2);
+    transform: rotate(0deg) translateY(-6px) scale(1.03);
+}
+
+/* textura de papel */
 .nota::after {
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: repeating-linear-gradient(
-        135deg,
-        transparent 0 18px,
-        rgba(255, 255, 255, 0.1) 19px,
-        transparent 21px
-    );
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent 22%),
+        repeating-linear-gradient(
+            135deg,
+            transparent 0 18px,
+            rgba(255, 255, 255, 0.08) 19px,
+            transparent 21px
+        );
     content: "";
     pointer-events: none;
 }
 
-.nota h2 {
+.nota > * {
     position: relative;
     z-index: 1;
-    margin: 0;
-    font-size: clamp(0.65rem, 1.12vw, 0.95rem);
+}
+
+.etiqueta {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 0.3rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(43, 38, 34, 0.09);
+    color: rgba(43, 38, 34, 0.75);
+    font-size: clamp(0.62rem, 0.85vw, 0.76rem);
     font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.nota h2 {
+    margin: 0;
+    color: #231f1c;
+    font-size: clamp(1rem, 1.75vw, 1.45rem);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.nota ul {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: clamp(0.82rem, 1.2vw, 1.05rem);
     line-height: 1.25;
 }
 
+.nota li {
+    position: relative;
+    padding-left: 1.05em;
+}
+
+/* bolinha de caneta no lugar do marcador padrão */
+.nota li::before {
+    position: absolute;
+    top: 0.5em;
+    left: 0.1em;
+    width: 0.42em;
+    height: 0.42em;
+    border-radius: 50%;
+    background: var(--marcador, #40895e);
+    content: "";
+}
+
+.nota strong {
+    color: #231f1c;
+}
+
 .notaMissao {
+    --giro: -5deg;
     top: 9%;
     left: 6%;
     width: 29%;
     height: 42%;
     align-items: center;
-    padding: 5% 4% 3%;
     background: linear-gradient(145deg, #fff0ef 0%, #f7dfe2 100%);
-    transform: rotate(-5deg);
-}
-
-.rotulo {
-    position: relative;
-    z-index: 1;
-    align-self: flex-start;
-    margin: 0 0 0.2rem;
-    font-size: clamp(0.6rem, 1vw, 0.86rem);
 }
 
 .notaMissao h2 {
@@ -209,114 +311,87 @@
 }
 
 .mochila {
-    position: relative;
-    z-index: 1;
     display: block;
-    width: clamp(88px, 12vw, 600px);
+    width: 52%;
+    max-width: 210px;
     height: auto;
-    margin: 0.4rem auto 0;
+    margin: auto;
     object-fit: contain;
 }
 
 .legenda {
-    position: relative;
-    z-index: 1;
-    max-width: 92%;
-    margin: auto auto 0;
-    color: #887b78;
-    font-size: clamp(0.48rem, 0.75vw, 0.68rem);
-    line-height: 1.35;
+    max-width: 95%;
+    color: #7c6966;
+    font-size: clamp(0.78rem, 1.1vw, 0.98rem);
+    line-height: 1.25;
     text-align: center;
 }
 
 .notaDireitos {
+    --giro: 3deg;
     top: 7%;
     left: 40%;
     width: 26%;
     height: 43%;
-    padding: 5% 4% 3%;
     background: linear-gradient(135deg, #fff8df 0%, #f7edc9 100%);
-    transform: rotate(3deg);
 }
 
-.notaDireitos h2 {
-    margin-bottom: 5%;
-}
-
-.notaDireitos ul {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    gap: 5%;
-    margin: 0;
-    padding: 0 0 0 1.1em;
-    list-style: none;
-    font-size: clamp(0.58rem, 0.95vw, 0.82rem);
-    line-height: 1.2;
-}
-
-.notaDireitos li {
-    position: relative;
-}
-
+/* direitos: check verde no lugar da bolinha */
 .notaDireitos li::before {
-    position: absolute;
-    left: -1.1em;
-    color: #40895e;
+    top: -0.05em;
+    left: 0;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: none;
+    color: #2f8a52;
     content: "✓";
-    font-size: 1.15em;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .notaAmarela {
-    top: 7%;
-    right: 5%;
-    width: 25%;
-    height: 25%;
+    --giro: 4deg;
+    --marcador: #c27c0e;
+    top: 6%;
+    right: 4%;
+    width: 27%;
     background: linear-gradient(135deg, #ffed8b 0%, #f7df68 100%);
-    transform: rotate(4deg);
 }
 
 .notaBranca {
-    top: 37%;
-    right: 6%;
-    width: 24%;
-    height: 25%;
+    --giro: 3deg;
+    --marcador: #b44d49;
+    top: 40%;
+    right: 5%;
+    width: 26%;
     background: linear-gradient(135deg, #fffdf2 0%, #f4eedf 100%);
-    transform: rotate(4deg);
 }
 
 .notaAzul {
+    --giro: 2deg;
+    --marcador: #ffffff;
     bottom: 7%;
     left: 7%;
     width: 27%;
-    height: 31%;
     background: linear-gradient(135deg, #85c9e8 0%, #67b4dc 100%);
-    transform: rotate(2deg);
+}
+
+.notaAzul .etiqueta {
+    background: rgba(255, 255, 255, 0.35);
 }
 
 .notaLarga {
-    right: 7%;
-    bottom: 14%;
-    width: 54%;
-    height: 23%;
+    --giro: 1deg;
+    --marcador: #2f8a52;
+    right: 6%;
+    bottom: 6%;
+    width: 55%;
     background: linear-gradient(135deg, #fffceb 0%, #f4e9c9 100%);
-    transform: rotate(1deg);
 }
 
-.notaAmarela ul,
-.notaBranca ul,
-.notaAzul ul,
-.notaLarga ul {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    gap: 0.2rem;
-    margin: 0.45rem 0 0;
-    padding: 0 0 0 1em;
-    list-style: disc;
-    font-size: clamp(0.56rem, 0.78vw, 0.75rem);
-    line-height: 1.15;
+.listaDuasColunas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
 }
 
 .tachinha {
@@ -340,13 +415,7 @@
     transform: translateX(-50%);
 }
 
-.tachinhaInferior {
-    top: auto;
-    bottom: 5px;
-    left: 0;
-}
-
-@media (max-width: 1024px) { /* tablet: mural vira grade */
+@media (max-width: 1024px) {
     .mural {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -363,49 +432,24 @@
         width: auto;
         height: auto;
         padding: 1.5rem;
-        transform: none;
+        transform: rotate(calc(var(--giro, 0deg) / 3));
+    }
+
+    .nota h2 {
+        font-size: 1.3rem;
+    }
+
+    .nota ul,
+    .legenda {
+        font-size: 1rem;
+    }
+
+    .listaDuasColunas {
+        grid-template-columns: 1fr;
     }
 
     .notaMissao {
         min-height: 330px;
-    }
-
-    .notaMissao h2,
-    .notaDireitos h2 {
-        font-size: 1rem;
-    }
-
-    .rotulo {
-        font-size: 0.9rem;
-    }
-
-    .legenda {
-        font-size: 0.75rem;
-    }
-
-    .notaDireitos {
-        min-height: 320px;
-    }
-
-    .notaDireitos ul {
-        gap: 1rem;
-        font-size: 0.9rem;
-    }
-
-    .notaAmarela h2,
-    .notaBranca h2,
-    .notaAzul h2,
-    .notaLarga h2 {
-        font-size: 1rem;
-    }
-
-    .notaAmarela ul,
-    .notaBranca ul,
-    .notaAzul ul,
-    .notaLarga ul {
-        gap: 0.5rem;
-        font-size: 0.9rem;
-        line-height: 1.3;
     }
 
     .notaAmarela,
@@ -427,11 +471,6 @@
         width: 22px;
     }
 
-    .tachinhaInferior {
-        top: auto;
-        bottom: 5px;
-        left: 0;
-    }
 }
 
 .saudacao {
@@ -485,65 +524,187 @@
 }
 
 .oportunidades > h2 {
-    margin: 0 0 1.5rem;
-    color: var(--titulo);
-    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    margin: 0 0 1.75rem;
+    color: #1f4a30;
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.2;
     text-align: center;
 }
 
+/* ===== Cards das vagas ===== */
 .estagiosGrid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 1.5rem;
 }
 
 .estagioCard {
     display: flex;
     min-width: 0;
     flex-direction: column;
-    gap: 0.75rem;
-    padding: 1.5rem;
-    border: 1px solid var(--borda);
-    border-radius: 16px;
-    background: #fff;
-    box-shadow: 0 2px 8px rgba(1, 21, 26, 0.08);
+    overflow: hidden;
+    border: 1px solid #d6ead0;
+    border-radius: 22px;
+    background: #ffffff;
+    box-shadow: 0 10px 26px rgba(39, 94, 58, 0.08);
+    transition:
+        transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
 }
 
-.estagioCard h3 {
-    margin: 0;
-    color: var(--titulo);
-    font-size: 1.2rem;
-    line-height: 1.3;
+.estagioCard:hover {
+    border-color: #8fd3a4;
+    box-shadow: 0 20px 40px rgba(39, 94, 58, 0.15);
+    transform: translateY(-5px);
 }
 
-.estagioCard p {
+.estagioTopo {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1.3rem 1.4rem;
+    border-bottom: 1px solid #e3f1dd;
+    background: linear-gradient(135deg, #e9f8e4, #f7fcf5);
+}
+
+.estagioIcone {
+    display: grid;
+    width: 50px;
+    height: 50px;
+    flex: 0 0 50px;
+    place-items: center;
+    border-radius: 15px;
+    background: #319b50;
+    color: #ffffff;
+    box-shadow: 0 6px 14px rgba(49, 155, 80, 0.3);
+}
+
+.estagioTopo h3 {
     margin: 0;
-    color: #333;
+    color: #1f4a30;
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.estagioEmpresa {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0.3rem 0 0;
+    color: #5d7f66;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.estagioCorpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.2rem 1.4rem;
+}
+
+.estagioDescricao {
+    margin: 0;
+    color: #3f5a46;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.estagioRotulo {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0 0 0.5rem;
+    color: #278a49;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.estagioChips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.estagioChips li {
+    padding: 0.28rem 0.7rem;
+    border-radius: 999px;
+    background: #e6f6e0;
+    color: #1f4a30;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.estagioRequisitos {
+    padding: 0.85rem 1rem;
+    border-left: 3px solid #8fd3a4;
+    border-radius: 0 12px 12px 0;
+    background: #f6fcf3;
+}
+
+.estagioRequisitos p {
+    margin: 0;
+    color: #3f5a46;
+    font-size: 0.9rem;
     line-height: 1.5;
 }
 
-.estagioCard strong {
-    color: var(--titulo);
+.estagioRodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.9rem 1.4rem;
+    border-top: 1px dashed #d6ead0;
 }
 
-.estagioCard .dataPublicacao {
-    margin-top: auto;
-    color: #6f7770;
-    font-size: 0.875rem;
+.estagioData {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: #6f8a75;
+    font-size: 0.85rem;
 }
 
 .linkInscricao {
-    align-self: flex-start;
-    padding: 0.65rem 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.55rem 1rem;
     border-radius: 999px;
-    background: var(--verde);
-    color: #fff;
+    background: #319b50;
+    color: #ffffff;
+    font-size: 0.9rem;
     font-weight: 700;
     text-decoration: none;
+    transition: background 0.2s ease;
 }
 
 .linkInscricao:hover {
-    background: #31b941;
+    background: #267c42;
+}
+
+.linkInscricao:focus-visible {
+    outline: 3px solid #8fd3a4;
+    outline-offset: 2px;
+}
+
+.inscricaoEmBreve {
+    padding: 0.45rem 0.9rem;
+    border: 1px dashed #b9dcc0;
+    border-radius: 999px;
+    color: #6f8a75;
+    font-size: 0.82rem;
+    font-weight: 600;
 }
 
 .mensagemEstagios {
@@ -551,9 +712,25 @@
     text-align: center;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .nota,
+    .estagioCard {
+        transition: none;
+    }
+
+    .nota:hover,
+    .estagioCard:hover {
+        transform: rotate(var(--giro, 0deg));
+    }
+
+    .estagioCard:hover {
+        transform: none;
+    }
+}
+
 @media (max-width: 560px) {
     .heroContent {
-        padding: 9rem 1rem 0;
+        padding: 7rem 1rem 0;
     }
 
     .main {
@@ -589,5 +766,19 @@
 
     .notaLarga {
         min-height: 145px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .heroImage,
+    .camada,
+    .camada svg {
+        transform: none;
+        animation: none;
+    }
+
+    .heroContent {
+        translate: none;
+        opacity: 1;
     }
 }

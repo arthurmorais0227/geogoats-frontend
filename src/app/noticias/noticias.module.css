@@ -9,7 +9,6 @@
     --verde: #3fcf4f;
 }
 
-/* ===== Hero ===== */
 .hero {
     position: relative;
     width: 100%;
@@ -79,11 +78,11 @@
 }
 
 .brand h1 {
-    font-size: min(9vw, clamp(3rem, 7vw, 5.2rem)); /* min(9vw) faz caber no celular */
+    font-size: min(9vw, clamp(3rem, 7vw, 5.2rem));
     font-weight: 400;
     line-height: 1;
     letter-spacing: 0.08em;
-    text-shadow: 0 2px 18px rgba(1, 21, 26, 0.42); /* sem sombra no título (a do .brand fica só no texto) */
+    text-shadow: 0 2px 18px rgba(1, 21, 26, 0.42);
     color: #fff;
 }
 
@@ -94,7 +93,6 @@
     color: #e6fbdf;
 }
 
-/* ===== Conteúdo ===== */
 .main {
     position: relative;
     z-index: 1;
@@ -105,7 +103,7 @@
 
     padding: 0 2rem 8rem;
     background-color: var(--fundo);
-    overflow-x: clip; /* o mascote entra de fora da tela sem criar scroll lateral */
+    overflow-x: clip;
 }
 
 .section {
@@ -136,7 +134,6 @@
     color: var(--subtitulo);
 }
 
-/* ===== Busca ===== */
 .search {
     display: flex;
     align-items: center;
@@ -208,7 +205,6 @@
     color: var(--subtitulo);
 }
 
-/* ===== Grade de cards (o visual de cada card está em components/CardNoticia.module.css) ===== */
 .cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -216,7 +212,6 @@
     width: 100%;
 }
 
-/* ===== Mascote ===== */
 .mascote {
     position: absolute;
     z-index: 1;
@@ -259,7 +254,6 @@
     }
 }
 
-/* ===== Responsivo ===== */
 @media (max-width: 1250px) {
     .mascoteDireita {
         right: -1rem;
@@ -305,14 +299,12 @@
     }
 }
 
-/* ===== Entrada da hero (GSAP): começa escondida pra não "piscar" ===== */
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
     .heroContent [data-hero] {
         visibility: hidden;
     }
 }
 
-/* ===== Acessibilidade ===== */
 @media (prefers-reduced-motion: reduce) {
     .heroImage {
         transform: none;

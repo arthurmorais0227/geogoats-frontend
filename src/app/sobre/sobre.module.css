@@ -1,7 +1,6 @@
 .hero,
 .main,
 .footer {
-    /* mesma cor escura do lado direito da imagem, para não ter emenda */
     --fundo: #06131f;
     --card: #0d2230;
     --borda: #17384a;
@@ -66,7 +65,7 @@
 }
 
 .heroContent h1 {
-    font-size: min(9vw, clamp(3rem, 7vw, 5.2rem)); /* min(9vw) faz caber no celular */
+    font-size: min(9vw, clamp(3rem, 7vw, 5.2rem));
     font-weight: 400;
     letter-spacing: 0.08em;
     line-height: 1;
@@ -172,7 +171,6 @@
     }
 }
 
-/* no celular o título vai para baixo da imagem, centralizado */
 @media (max-width: 700px) {
     .hero {
         height: auto;
@@ -200,7 +198,6 @@
     }
 }
 
-/* ===== Nossa equipe (dados do backend) ===== */
 .section + .section {
     margin-top: 6rem;
 }
@@ -229,13 +226,21 @@
     translate: 0 -4px;
 }
 
-.foto {
+.inicial {
+    display: grid;
     width: 120px;
     height: 120px;
     margin: 0 auto 1rem;
+    place-items: center;
     border: 3px solid var(--verde);
     border-radius: 50%;
-    object-fit: cover;
+    color: #fff;
+    font-size: 3.2rem;
+    font-weight: 800;
+    line-height: 1;
+    text-shadow: 0 2px 8px rgba(1, 21, 26, 0.3);
+    box-shadow: inset 0 -10px 24px rgba(1, 21, 26, 0.18);
+    user-select: none;
 }
 
 .participante h3 {
@@ -266,8 +271,6 @@
     opacity: 0.7;
 }
 
-/* ===== Parallax da hero (--scroll vem do ScrollEffects) =====
-   No celular o texto fica sobre a imagem, então ela não se mexe */
 @media (prefers-reduced-motion: no-preference) and (min-width: 701px) {
     .heroImage {
         transform: translateY(calc(min(var(--scroll, 0), 900) * 0.25px));

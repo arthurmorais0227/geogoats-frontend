@@ -1,6 +1,6 @@
 import './globals.css';
 import { AntdRegistry } from '@ant-design/nextjs-registry';
-import { Toaster } from 'react-hot-toast';
+import { ToastContainer } from 'react-toastify';
 import Footer from '@/components/Footer';
 import styles from '@/components/Footer.module.css';
 import { ClerkProvider } from '@clerk/nextjs';
@@ -25,7 +25,14 @@ export default function RootLayout({ children }) {
                             <Footer />
                         </div>
                     </AntdRegistry>
-                    <Toaster />
+                    {/* notificações (React Toastify) — cores no globals.css */}
+                    <ToastContainer
+                        position="top-right"
+                        autoClose={4000}
+                        newestOnTop
+                        pauseOnFocusLoss={false}
+                        theme="light"
+                    />
                 </body>
             </html>
         </ClerkProvider>

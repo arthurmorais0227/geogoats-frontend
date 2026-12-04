@@ -65,7 +65,6 @@
   color: #7ce89e;
 }
 
-/* ---- Login / conta (Clerk) ---- */
 .conta {
   display: flex;
   align-items: center;
@@ -74,7 +73,7 @@
   font-size: 0.875rem;
   font-weight: 500;
   color: #ffffff;
-  text-transform: capitalize; /* "admin" → "Admin" */
+  text-transform: capitalize;
 }
 
 .conta button {
@@ -84,6 +83,33 @@
   font: inherit;
   color: inherit;
   cursor: pointer;
+}
+
+.botaoAdmin {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.botaoAdmin:hover {
+  background: rgba(255, 255, 255, 0.25);
+  color: #7ce89e;
+  transform: scale(1.06);
+}
+
+.botaoAdmin:focus-visible {
+  outline: 3px solid #7ce89e;
+  outline-offset: 2px;
 }
 
 .menuButton,
@@ -101,7 +127,6 @@
     display: none;
   }
 
-  /* encosta Entrar/Cadastrar/avatar no botão do menu */
   .conta {
     margin-left: auto;
   }
@@ -139,7 +164,6 @@
     overflow: hidden;
     padding: 0 0.65rem;
     border-radius: 1rem;
-    /* fundo escuro: os links brancos ficam legíveis sobre qualquer página */
     background: rgba(16, 40, 35, 0.88);
     opacity: 0;
     transform: translateY(-0.75rem) scale(0.96);

@@ -63,7 +63,8 @@ export const aparenciaAuth = {
         socialButtonsBlockButtonText: { color: '#0f2a1c', fontWeight: 600 },
 
         footer: { background: 'transparent', boxShadow: 'none', borderTop: 'none' },
-        footerAction: { justifyContent: 'center', background: 'transparent' },
+        // sem "Não tem conta? Cadastre-se": só administradores entram
+        footerAction: { display: 'none' },
         footerActionText: { color: '#5b6b63' },
         footerActionLink: { color: verde, fontWeight: 700 },
     },
