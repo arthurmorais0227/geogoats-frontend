@@ -12,7 +12,9 @@
         "front-end",
         "frontend",
         "biome",
-        "codeverse"
+        "codeverse",
+        "cypress",
+        "e2e"
     ],
     "homepage": "https://codeverse.dev.br/",
     "author": {
@@ -35,7 +37,10 @@
     "scripts": {
         "dev": "cls && next dev",
         "lint": "biome check",
-        "format": "biome format --write"
+        "format": "biome format --write",
+        "test": "cls && cypress open --e2e",
+        "test:run": "cypress run --e2e --browser electron",
+        "clean": "cls && npx cypress cache prune && rem Apaga do PC as versões antigas do programa Cypress, cerca de 200 MB cada, e mantém só a usada neste projeto"
     },
     "dependencies": {
         "@ant-design/nextjs-registry": "^1.3.0",
@@ -56,6 +61,7 @@
         "@biomejs/biome": "^2.6.7",
         "@tailwindcss/postcss": "^4.3.5",
         "babel-plugin-react-compiler": "^1.0.0",
+        "cypress": "16.3.0",
         "tailwindcss": "^4.3.5"
     }
 }

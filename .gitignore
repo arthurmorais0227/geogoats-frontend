@@ -40,3 +40,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Gerados pelo Cypress ao rodar os testes
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/

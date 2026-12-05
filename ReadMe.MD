@@ -173,8 +173,9 @@ geogoats-frontend/
 | `npm run dev` | Inicia o servidor de desenvolvimento do Next.js. |
 | `npm run lint` | Verifica o código utilizando o Biome. |
 | `npm run format` | Formata os arquivos utilizando o Biome. |
-
-> O script de build e os scripts de testes ainda serão adicionados ao projeto conforme a aplicação evoluir.
+| `npm test` | Abre o Cypress (modo visual) para rodar os testes E2E. |
+| `npm run test:run` | Roda os testes E2E no terminal e grava vídeo e prints em `cypress/`. |
+| `npm run clean` | Apaga do PC as versões antigas do programa Cypress (cerca de 200 MB cada). |
 
 ---
 
@@ -210,15 +211,37 @@ Outras chamadas já implementadas no front-end incluem:
 
 ## Testes Automatizados
 
-Os testes E2E com Cypress ainda não foram configurados neste repositório. A suíte será adicionada após a conclusão das principais telas e da integração real com o back-end.
+Teste E2E com **Cypress 16** em [cypress/e2e/noticia-admin.cy.js](cypress/e2e/noticia-admin.cy.js). Ele roda o fluxo obrigatório do Integrador **sem mocks**, passando pela tela, pelo Clerk, pelo Back-end (Express + Prisma) e pelo PostgreSQL:
 
-Quando configurados, os testes deverão cobrir, entre outros fluxos:
+1. Abre o portal e clica no acesso do administrador → é levado para `/login`.
+2. Faz login com o Clerk usando uma conta admin de teste.
+3. Confere que entrou no painel `/admin` (área protegida).
+4. Cadastra uma notícia pelo formulário (título único `[Cypress] Notícia de teste <horário>`).
+5. Consulta a API (`GET /noticias` e `GET /noticias/:id`) e confere campo a campo o que foi gravado no banco.
+6. Procura a notícia na listagem pública `/noticias`.
+7. Abre o detalhe e confere título, resumo, data, imagem (carregada de verdade), conteúdo e fonte.
+8. **Limpeza:** exclui a notícia pelo painel e confere que a API responde `404`. Se o teste falhar no meio, o `after()` apaga o registro pela API.
 
-1. Acesso à página inicial.
-2. Navegação entre as áreas do portal.
-3. Consulta de notícias e conteúdos.
-4. Acesso ao login administrativo.
-5. Operações do painel administrativo, quando disponíveis.
+### Como rodar
+
+1. No [Clerk](https://dashboard.clerk.com), tenha um usuário de teste com **Public metadata** `{ "role": "admin" }`.
+2. No `.env`, além das chaves do Clerk e da API, preencha (veja `.env.example`):
+
+    ```env
+    CYPRESS_ADMIN_EMAIL=email-da-conta-de-teste
+    CYPRESS_ADMIN_SENHA=senha-da-conta-de-teste
+    ```
+
+3. Em um terminal: `npm run dev` (o Cypress usa `http://localhost:3000`).
+4. Em outro terminal: `npm test` (visual) ou `npm run test:run` (terminal, gera evidências).
+
+Os prints de cada etapa ficam em `cypress/screenshots/` e o vídeo em `cypress/videos/` (fora do Git), prontos para o relatório de testes.
+
+> **Como o login do Clerk funciona no Cypress:**
+>
+> - O Clerk bloqueia navegadores automatizados. O `cypress.config.js` pede ao Clerk um *testing token* e o comando `cy.liberarClerk()` adiciona esse token às chamadas do navegador para o Clerk.
+> - O teste digita e-mail e senha na tela de login de verdade. Como o Cypress sempre abre um navegador limpo, o Clerk pede um código de "novo dispositivo" por e-mail. Nesse caso, o `cy.loginClerk()` conclui o login com um *sign-in token* de uso único (5 min) gerado pelo Clerk para a conta de teste.
+> - Os dois tokens são pedidos no Node com a `CLERK_SECRET_KEY`, que nunca chega ao navegador.
 
 ---
 
