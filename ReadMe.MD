@@ -247,8 +247,7 @@ Os prints de cada etapa ficam em `cypress/screenshots/` e o vídeo em `cypress/v
 
 ## Como Testar Online
 
-> ⏳ **Deploy em andamento.** A URL de produção do front-end será publicada nesta seção assim que o deploy na Vercel for concluído.
-
+https://geogoats-frontend.vercel.app/
 ---
 
 <p align="center">
