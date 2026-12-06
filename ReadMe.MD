@@ -15,8 +15,6 @@ O portal foi planejado para reunir, em um só ambiente, conteúdos educativos, n
 
 Esta camada é responsável pela interface e pela experiência de uso do portal. A aplicação está sendo construída com foco em responsividade, acessibilidade, organização dos conteúdos e integração futura com a API do back-end.
 
-> **Status atual:** o repositório está em desenvolvimento inicial, baseado em Next.js com App Router. As telas e a integração com a API ainda estão sendo implementadas.
-
 ### Objetivo Principal
 
 Desenvolver uma interface moderna, responsiva e intuitiva para um Portal Educacional de Geografia, facilitando o acesso dos alunos a materiais de estudo e conteúdos que despertem o interesse pela disciplina.
@@ -47,8 +45,6 @@ Alunos do Ensino Médio, especialmente da rede SESI/SENAI, professores de Geogra
 - **Autenticação:** integração com Clerk, quando configurada
 - **Testes E2E:** Cypress, quando a suíte de testes for adicionada
 - **Deploy:** Vercel, pendente
-
-> No momento, o front-end ainda não possui variáveis de ambiente configuradas, integração ativa com a API, autenticação via Clerk ou testes Cypress no `package.json`.
 
 ---
 
@@ -138,8 +134,6 @@ geogoats-frontend/
 - **npm** instalado
 - **Git** instalado
 - Acesso à internet para baixar as dependências
-
-> O front-end atualmente não exige banco de dados, arquivo `.env` ou serviço de back-end para iniciar a aplicação base.
 
 ### Instalação
 
